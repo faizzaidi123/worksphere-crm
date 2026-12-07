@@ -1,0 +1,37 @@
+{
+  "name": "worksphere",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "WorkSphere — Production-Ready Enterprise CRM & Project Management SaaS (MERN Monorepo)",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=@worksphere/shared && npm run build --workspace=@worksphere/api && npm run build --workspace=@worksphere/web",
+    "vercel-build": "npm run build --workspace=@worksphere/shared && npm run build --workspace=@worksphere/api && npm run build --workspace=@worksphere/web",
+    "build:shared": "npm run build --workspace=@worksphere/shared",
+    "build:api": "npm run build --workspace=@worksphere/api",
+    "build:web": "npm run build --workspace=@worksphere/web",
+    "dev:api": "npm run dev --workspace=@worksphere/api",
+    "dev:web": "npm run dev --workspace=@worksphere/web",
+    "start:api": "npm run start --workspace=@worksphere/api",
+    "seed": "npm run seed --workspace=@worksphere/api",
+    "typecheck": "npm run typecheck --workspace=@worksphere/shared && npm run typecheck --workspace=@worksphere/api && npm run typecheck --workspace=@worksphere/web",
+    "test": "npm run test --workspace=@worksphere/api && npm run test --workspace=@worksphere/web",
+    "test:api": "npm run test --workspace=@worksphere/api",
+    "test:web": "npm run test --workspace=@worksphere/web",
+    "test:e2e": "playwright test",
+    "lint": "npm run typecheck",
+    "format": "prettier --write \"**/*.{ts,tsx,js,json,md}\""
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
